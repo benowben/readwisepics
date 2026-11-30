@@ -12,7 +12,8 @@
 import argparse, csv, json, random, re, sys
 from pathlib import Path
 
-CSV = Path(__file__).with_name("data") / "visual_styles_1000.csv"
+_here = Path(__file__).resolve().parent
+CSV = next(p for p in (_here / "data" / "visual_styles_1000.csv", _here.parent / "data" / "visual_styles_1000.csv") if p.exists())
 
 def load():
     with open(CSV, encoding="utf-8-sig") as f:
